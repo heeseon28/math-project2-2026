@@ -1,0 +1,8 @@
+feature,mean_normal,std_normal,mean_outlier,std_outlier,cohens_d
+avg (temperature),12.067,9.771,27.888,2.325,1.708
+max (temperature),16.53,9.794,32.28,2.076,1.698
+min (temperature),8.018,10.137,24.06,2.63,1.668
+power,206.432,50.158,291.868,74.428,1.603
+min (humidity),46.462,16.211,51.225,7.577,0.307
+avg (humidity),64.971,13.956,68.58,6.389,0.27
+max (humidity),82.606,13.552,84.8,7.094,0.169
