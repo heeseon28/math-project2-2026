@@ -1,0 +1,2 @@
+set,features,k,alpha,f1_mean,f1_std,pooled_tp,pooled_fp,pooled_tn,pooled_fn,pooled_precision,pooled_recall,pooled_f1
+F4,power + max (temperature) + avg (humidity),1.0,1e-05,0.7402,0.1444,29,8,317,11,0.7838,0.7250,0.7532
