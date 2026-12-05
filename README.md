@@ -6,7 +6,7 @@
 - 평가일: **2026-12-07**, GitHub에 올라온 구현과 결과 기준
 - 원본: <https://github.com/hw5773/math-project-2026>
 - 참고: [Naive Bayes Classifier From Scratch in Python](https://machinelearningmastery.com/naive-bayes-classifier-scratch-python/)
-- 현재 상태 (2026-12-05): **Recall 90% 이상에서 Precision 최대화**로 평가 정책 확정. F1~F5 튜닝·그래프와 원본 특성 127개 조합 자동 탐색 완료. 내부 검증에서 F5의 오탐이 **16→12개**, Precision이 **69.2→75.0%**로 개선됐다(이상치 탐지 36/40개 유지). 최종 테스트 평가는 아직이다.
+- 현재 상태 (2026-12-05): **Recall 90% 이상에서 Precision 최대화**로 평가 정책 확정. F1~F5 튜닝·그래프와 원본 특성 127개 조합 자동 탐색 완료. 내부 검증에서 F5의 오탐이 **16→12개**, Precision이 **69.2→75.0%**로 개선됐다(이상치 탐지 36/40개 유지). **최종 테스트(2022년)** 결과는 F5가 precision 80.0%·recall 85.1%(47개 중 40개 탐지, 오탐 10개), 자동 선택 A070이 precision 80.8%·recall 89.4%다([8.3절](#83-최종-테스트-2022년-testingcsv)). 남은 일은 새 clone에서의 재현 확인이다.
 
 ## 0. 진행 상황
 
@@ -20,7 +20,7 @@
 | 계층화 5-fold·시간순 검증 스크립트 | 완료 | [`2/experiments/compare_features.py`](2/experiments/compare_features.py) |
 | F1~F5 고정 설정 비교 | 완료 | 각 `feature/Fx` 브랜치의 `2/results/baseline_*_Fx.csv`, [8.1절](#81-고정-설정-기준-비교-검증-점수) |
 | k·α 튜닝, 그래프 | 완료 (수동 175개 설정) | [`2/results/precision/`](2/results/precision/), [8.2절](#82-precision-우선-튜닝-결과) |
-| 최종 설정 확정 → 전체 training 재학습 → testing 평가 | 미완료 | — |
+| 최종 설정 확정 → 전체 training 재학습 → testing 평가 | 완료 | [`final_test.py`](2/experiments/final_test.py), [`2/results/final/`](2/results/final/), [8.3절](#83-최종-테스트-2022년-testingcsv) |
 | 역할 분담 기록 | 완료 (사용자 확인) | [2절](#2-팀과-역할-분담) |
 | 자동 특성 선택 (가산점) | 완료 (127개 조합 × 35개 설정) | [`tune_features.py`](2/experiments/tune_features.py) |
 
@@ -61,7 +61,10 @@ python3 2/experiments/tune_features.py --min-recall 0.90
 python3 -m pip install -r 2/analysis/requirements.txt
 python3 2/experiments/plot_tuning.py
 
-# 선택한 수동 모델로 최종 testing.csv 평가 (아직 미실행)
+# 최종 testing.csv 평가: 선택된 F5·A070·항상 정상 기준 모델 (결과는 2/results/final/)
+python3 2/experiments/final_test.py
+
+# 선택한 수동 모델 F5만 기본 CLI로 실행
 python3 2/bayes.py -t 2/training.csv -u 2/testing.csv -f F5 -k 2 -a 1e-9
 ```
 
@@ -237,7 +240,7 @@ season_sin = sin(2π·d/L),  season_cos = cos(2π·d/L)
 |---|---|---|
 | 모델·특성 비교·precision 튜닝·자동 탐색 | 완료 | 재현 가능한 코드·원시 결과·그래프·19개 테스트 |
 | 선택 결과와 시간순 한계 검토 | 결과 기록 완료 | 8.2절의 내부 CV와 미래 예측 한계를 구분하여 설명 |
-| 최종 모델 고정 후 testing 평가 | 미완료 | 수동 F5와 자동 A070을 사전에 고정하고 결과·오탐·미탐 기록 |
+| 최종 모델 고정 후 testing 평가 | 완료 | 수동 F5와 자동 A070을 사전에 고정하고 결과·오탐·미탐 기록 (8.3절) |
 | 제출 전 재현·GitHub 반영 | 미완료 | 새 clone에서 재현, README·그림·결과 표시 확인, 12/07 평가 전 제출 |
 
 클래스 불균형 때문에 accuracy만으로 모델을 선택하지 않는다. 세부 남은 항목은 [TODO.md](TODO.md)에 정리했다.
@@ -311,11 +314,51 @@ F5의 튜닝 전(k=1, α=10⁻⁵)과 비교하면 **이상치 36개 탐지를 �
 - [선택 정책·설정·재현 정보](2/results/precision/selection.json), [검증 fold 배정](2/results/precision/fold_assignments.csv)
 - [행별 검증 예측](2/results/precision/selected_oof.csv), [fold별 지표](2/results/precision/selected_folds.csv), [시간순 검증](2/results/precision/selected_temporal.csv)
 
-### 8.3 최종 테스트 (미실행)
+### 8.3 최종 테스트 (2022년 testing.csv)
 
-최종 평가 대상으로 수동 F5(k=2, α=10⁻⁹)와 자동 A070(k=2, α=0.1)을 고정한 뒤 전체 training으로 재학습하고 testing에서 평가한다. 항상 정상으로 예측하는 기준 모델도 함께 기록한다. 테스트를 보고 특성이나 파라미터를 다시 선택하지 않는다.
+8.2절에서 training만으로 고정한 두 모델을 **전체 training(2021년)으로 다시 학습한 뒤 testing(2022년, 365일 중 이상치 47일)에서 한 번만 평가**했다. 모델 설정은 [`selection.json`](2/results/precision/selection.json)에서 그대로 읽어 오며, 테스트 결과를 보고 특성이나 파라미터를 다시 고르지 않았다.
 
-결과에는 `label=1` 기준 TP·FP·TN·FN, accuracy·precision·recall·F1, 오탐·미탐 사례와 연도 차이·독립 가정의 한계를 포함한다. 현재 이 문서에 최종 테스트 성능은 없다.
+재현: `python3 2/experiments/final_test.py` (표준 라이브러리만 사용)
+
+| 모델 | 특성 | k | α | TP | FP | TN | FN | Accuracy | Precision | Recall | F1 score |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **수동 F5 (정책상 선택)** | 전력 + 최고기온 + 연간 주기 | 2 | 10⁻⁹ | 40 | 10 | 308 | 7 | 95.3% | 80.0% | 85.1% | 82.5% |
+| 자동 A070 | 평균기온 + 최고기온 + 평균습도 + 전력 | 2 | 0.1 | 42 | 10 | 308 | 5 | 95.9% | 80.8% | 89.4% | 84.8% |
+| 항상 정상 (기준) | — | — | — | 0 | 0 | 318 | 47 | 87.1% | N/A | 0.0% | 0.0% |
+
+같은 F5 결과는 기본 CLI로도 확인된다: `python3 2/bayes.py -t 2/training.csv -u 2/testing.csv -f F5 -k 2 -a 1e-9` → TP 40, FP 10, TN 308, FN 7.
+
+**내부 검증과의 비교**
+
+| 모델 | 검증 Precision → 테스트 | 검증 Recall → 테스트 |
+|---|---|---|
+| 수동 F5 | 75.0% → 80.0% | 90.0% → 85.1% |
+| 자동 A070 | 72.0% → 80.8% | 90.0% → 89.4% |
+
+- 두 모델 모두 정상 오탐은 10개로, 검증에서보다 precision이 높았다.
+- F5는 테스트 recall이 85.1%로, 내부 검증의 90% 기준보다 낮았다. 5절에서 밝힌 대로 recall 90%는 검증 예측 기준이었고 테스트에서의 보장이 아니었다.
+- 테스트에서는 A070이 F5보다 2개를 더 찾았다(F1 score 84.8% 대 82.5%). 다만 이 차이는 **테스트를 본 뒤에 안 사실**이므로, 이를 근거로 최종 모델을 바꾸지 않는다. 두 모델은 사전에 함께 평가하기로 정한 비교 대상이며, 결과를 그대로 보고한다.
+- 두 모델 모두 "항상 정상" 기준보다 accuracy가 8~9%p 높고, 이 기준 모델은 이상치를 하나도 찾지 못한다.
+
+**오탐·미탐 사례** ([`final_predictions.csv`](2/results/final/final_predictions.csv)에 날짜별 예측과 점수 저장)
+
+2022년 이상치는 6월 4일, 7월 21일, 8월 17일, 9월 5일이다.
+
+| 모델 | 놓친 이상치 (FN) | 정상을 이상치로 판정 (FP) |
+|---|---|---|
+| 수동 F5 | 6/3, 6/11, 9/1, 9/8, 9/9, 9/17, 9/18 | 7/9, 7/12, 7/13, 7/20, 8/2, 8/8, 8/11, 8/13, 8/19, 8/28 |
+| 자동 A070 | 7/17, 8/3, 8/10, 9/9, 9/17 | 6/20, 7/12, 7/20, 8/2, 8/13, 8/19, 8/28, 9/12, 9/15, 9/19 |
+
+- F5가 놓친 7개는 모두 **여름의 앞뒤(6월 초, 9월)**이고, 오탐 10개는 모두 **한여름(7~8월)**이다. 연간 주기 특성이 "한여름이면 이상치일 가능성이 높다"는 쪽으로 판정을 끌어당긴 것과 맞는 결과다. 2022년에는 9월 이상치가 5개로 2021년(2개)보다 많아, 2021년의 계절 분포를 학습한 F5에 불리했던 것으로 보인다.
+- 날짜 정보가 없는 A070의 오류는 6~9월에 고루 퍼져 있다.
+- 9/9와 9/17은 두 모델 모두 놓쳤다.
+
+**한계**
+- 학습(2021)과 테스트(2022)가 각각 1년뿐이라, 계절 분포가 해마다 다르면 성능이 크게 달라질 수 있다.
+- Gaussian NB는 특성들이 클래스 안에서 서로 독립이라고 가정한다. 하지만 기온 특성끼리는 클래스 안에서도 상관이 높고(0.93~0.99), `season_sin`/`season_cos`는 서로 독립이 아니다.
+- 이상치 라벨을 붙인 기준과 전력 단위를 확인하지 못해, 오류의 물리적 원인은 단정하지 않는다.
+
+산출물: [`final_test.csv`](2/results/final/final_test.csv)(요약), [`final_predictions.csv`](2/results/final/final_predictions.csv)(날짜별 예측), [`final_run.json`](2/results/final/final_run.json)(입력 파일 해시).
 
 ## 9. 채점 기준 체크리스트
 
@@ -326,5 +369,5 @@ PPT 기준 기본 20점에 아래 다섯 항목이 각각 0~2점이며, 자동 �
 - [x] Feature engineering: 5개 조합 실험 + 사용자 정책에 따른 F5 선택 근거 (4·8절)
 - [x] 확률(모델): 사전확률·평균·분산·우도·판정식의 계산 방법과 실제 구현 일치 — 3절·3.1절, 단위 테스트로 대조
 - [x] 파라미터 튜닝: k·α 격자 탐색과 지표 변화 그래프 (5·8.2절)
-- [ ] 구현: 정상 실행 + GitHub에 실행 방법·결과·그래프 제공 — 실행 방법·검증 결과·그래프 완료, 최종 테스트·GitHub 반영 미완료
+- [ ] 구현: 정상 실행 + GitHub에 실행 방법·결과·그래프 제공 — 실행 방법·검증 결과·그래프·최종 테스트 완료(8.3절), 새 clone 재현 확인 남음
 - [x] 가산점: 원본 127개 특성 부분집합 자동 선택 구현·실험·설명 (6절)

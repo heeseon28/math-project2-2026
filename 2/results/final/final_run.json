@@ -1,0 +1,8 @@
+{
+  "selection_file": "2/results/precision/selection.json",
+  "training_sha256": "4796e7649d0048c2884f04f2d5eb77360b14774a6bc59b982b9df98ca2ea3514",
+  "testing_sha256": "bbc9437e0e32856eed174ffc8f04508bf895d82821602c45df3949388348aff3",
+  "test_rows": 365,
+  "test_outliers": 47,
+  "note": "Single evaluation of models fixed before looking at testing.csv."
+}

@@ -1,0 +1,4 @@
+model,candidate,features,k,alpha,tp,fp,tn,fn,accuracy,precision,recall,f1
+manual,F5,power + max (temperature) + season_sin + season_cos,2.0,1e-09,40,10,308,7,0.9534,0.8000,0.8511,0.8247
+automatic,A070,avg (temperature) + max (temperature) + avg (humidity) + power,2.0,0.1,42,10,308,5,0.9589,0.8077,0.8936,0.8485
+always_normal,-,,,,0,0,318,47,0.8712,,0.0000,0.0000
