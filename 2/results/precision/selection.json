@@ -1,0 +1,239 @@
+{
+  "policy": {
+    "objective": "maximize pooled OOF precision",
+    "min_recall": 0.9,
+    "constraint": "pooled OOF recall, not a per-fold or test guarantee",
+    "tie_break": [
+      "recall desc",
+      "n_features asc",
+      "abs(log(k)) asc",
+      "alpha asc",
+      "candidate asc"
+    ]
+  },
+  "validation": {
+    "seed": 42,
+    "n_folds": 5,
+    "source": "training.csv",
+    "sha256": "4796e7649d0048c2884f04f2d5eb77360b14774a6bc59b982b9df98ca2ea3514",
+    "n_rows": 365,
+    "positive_count": 40
+  },
+  "grids": {
+    "k": [
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      10.0
+    ],
+    "alpha": [
+      1e-09,
+      1e-07,
+      1e-05,
+      0.001,
+      0.1
+    ],
+    "manual_configs": 175,
+    "automatic_configs": 4445,
+    "automatic_subsets": 127
+  },
+  "selections": {
+    "baseline_F5": {
+      "candidate": "F5",
+      "features": [
+        "power",
+        "max (temperature)",
+        "season_sin",
+        "season_cos"
+      ],
+      "k": 1.0,
+      "alpha": 1e-05,
+      "tp": 36,
+      "fp": 16,
+      "tn": 309,
+      "fn": 4,
+      "accuracy": 0.9452054794520548,
+      "precision": 0.6923076923076923,
+      "recall": 0.9,
+      "f1": 0.782608695652174,
+      "precision_folds_defined": 5,
+      "precision_mean": 0.7086829836829837,
+      "precision_std": 0.10614670293205682,
+      "recall_folds_defined": 5,
+      "recall_mean": 0.9,
+      "recall_std": 0.10458250331675945,
+      "f1_folds_defined": 5,
+      "f1_mean": 0.784749373433584,
+      "f1_std": 0.05568271450769426
+    },
+    "selected_manual": {
+      "candidate": "F5",
+      "features": [
+        "power",
+        "max (temperature)",
+        "season_sin",
+        "season_cos"
+      ],
+      "k": 2.0,
+      "alpha": 1e-09,
+      "tp": 36,
+      "fp": 12,
+      "tn": 313,
+      "fn": 4,
+      "accuracy": 0.9561643835616438,
+      "precision": 0.75,
+      "recall": 0.9,
+      "f1": 0.8181818181818182,
+      "precision_folds_defined": 5,
+      "precision_mean": 0.7670346320346321,
+      "precision_std": 0.10955748032300036,
+      "recall_folds_defined": 5,
+      "recall_mean": 0.9,
+      "recall_std": 0.10458250331675945,
+      "f1_folds_defined": 5,
+      "f1_mean": 0.8201461988304094,
+      "f1_std": 0.06222099243607281
+    },
+    "selected_auto": {
+      "candidate": "A070",
+      "features": [
+        "avg (temperature)",
+        "max (temperature)",
+        "avg (humidity)",
+        "power"
+      ],
+      "k": 2.0,
+      "alpha": 0.1,
+      "tp": 36,
+      "fp": 14,
+      "tn": 311,
+      "fn": 4,
+      "accuracy": 0.9506849315068493,
+      "precision": 0.72,
+      "recall": 0.9,
+      "f1": 0.8,
+      "precision_folds_defined": 5,
+      "precision_mean": 0.780952380952381,
+      "precision_std": 0.2037071393924518,
+      "recall_folds_defined": 5,
+      "recall_mean": 0.9,
+      "recall_std": 0.16298006013006622,
+      "f1_folds_defined": 5,
+      "f1_mean": 0.805967365967366,
+      "f1_std": 0.0771941258375802
+    }
+  },
+  "best_by_set": {
+    "F1": null,
+    "F2": {
+      "candidate": "F2",
+      "features": [
+        "max (temperature)"
+      ],
+      "k": 0.5,
+      "alpha": 1e-09,
+      "tp": 36,
+      "fp": 16,
+      "tn": 309,
+      "fn": 4,
+      "accuracy": 0.9452054794520548,
+      "precision": 0.6923076923076923,
+      "recall": 0.9,
+      "f1": 0.782608695652174,
+      "precision_folds_defined": 5,
+      "precision_mean": 0.7424325674325675,
+      "precision_std": 0.19684478311566111,
+      "recall_folds_defined": 5,
+      "recall_mean": 0.9,
+      "recall_std": 0.10458250331675945,
+      "f1_folds_defined": 5,
+      "f1_mean": 0.7936375028480291,
+      "f1_std": 0.091552971598585
+    },
+    "F3": {
+      "candidate": "F3",
+      "features": [
+        "power",
+        "max (temperature)"
+      ],
+      "k": 0.25,
+      "alpha": 1e-09,
+      "tp": 36,
+      "fp": 18,
+      "tn": 307,
+      "fn": 4,
+      "accuracy": 0.9397260273972603,
+      "precision": 0.6666666666666666,
+      "recall": 0.9,
+      "f1": 0.7659574468085106,
+      "precision_folds_defined": 5,
+      "precision_mean": 0.7092507492507493,
+      "precision_std": 0.1912112652077992,
+      "recall_folds_defined": 5,
+      "recall_mean": 0.9,
+      "recall_std": 0.10458250331675945,
+      "f1_folds_defined": 5,
+      "f1_mean": 0.7753626490468596,
+      "f1_std": 0.09379165611093035
+    },
+    "F4": {
+      "candidate": "F4",
+      "features": [
+        "power",
+        "max (temperature)",
+        "avg (humidity)"
+      ],
+      "k": 0.25,
+      "alpha": 1e-09,
+      "tp": 37,
+      "fp": 19,
+      "tn": 306,
+      "fn": 3,
+      "accuracy": 0.9397260273972603,
+      "precision": 0.6607142857142857,
+      "recall": 0.925,
+      "f1": 0.7708333333333334,
+      "precision_folds_defined": 5,
+      "precision_mean": 0.6952020202020202,
+      "precision_std": 0.18109687871878283,
+      "recall_folds_defined": 5,
+      "recall_mean": 0.925,
+      "recall_std": 0.11180339887498948,
+      "f1_folds_defined": 5,
+      "f1_mean": 0.7828844169246646,
+      "f1_std": 0.13250897014449078
+    },
+    "F5": {
+      "candidate": "F5",
+      "features": [
+        "power",
+        "max (temperature)",
+        "season_sin",
+        "season_cos"
+      ],
+      "k": 2.0,
+      "alpha": 1e-09,
+      "tp": 36,
+      "fp": 12,
+      "tn": 313,
+      "fn": 4,
+      "accuracy": 0.9561643835616438,
+      "precision": 0.75,
+      "recall": 0.9,
+      "f1": 0.8181818181818182,
+      "precision_folds_defined": 5,
+      "precision_mean": 0.7670346320346321,
+      "precision_std": 0.10955748032300036,
+      "recall_folds_defined": 5,
+      "recall_mean": 0.9,
+      "recall_std": 0.10458250331675945,
+      "f1_folds_defined": 5,
+      "f1_mean": 0.8201461988304094,
+      "f1_std": 0.06222099243607281
+    }
+  },
+  "limitation": "Selection scores reuse CV for tuning; independent testing remains unevaluated."
+}
