@@ -1,0 +1,2 @@
+set,features,k,alpha,f1_mean,f1_std,pooled_tp,pooled_fp,pooled_tn,pooled_fn,pooled_precision,pooled_recall,pooled_f1
+F5,power + max (temperature) + season_sin + season_cos,1.0,1e-05,0.7847,0.0557,36,16,309,4,0.6923,0.9000,0.7826
