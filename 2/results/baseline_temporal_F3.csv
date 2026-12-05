@@ -1,0 +1,4 @@
+set,n_train,n_valid,train_outliers,valid_outliers,tp,fp,tn,fn,precision,recall,f1,note
+F3,180,60,3,35,2,1,24,33,0.6667,0.0571,0.1053,
+F3,240,60,38,2,0,1,57,2,0.0000,0.0000,0.0000,
+F3,300,65,40,0,0,0,65,0,,,,
