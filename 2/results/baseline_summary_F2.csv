@@ -1,0 +1,2 @@
+set,features,k,alpha,f1_mean,f1_std,pooled_tp,pooled_fp,pooled_tn,pooled_fn,pooled_precision,pooled_recall,pooled_f1
+F2,max (temperature),1.0,1e-05,0.7393,0.0906,29,10,315,11,0.7436,0.7250,0.7342

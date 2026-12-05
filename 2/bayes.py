@@ -31,7 +31,7 @@ FEATURE_SETS = {
 }
 
 # Provisional defaults for the CLI until validation picks the final setting.
-DEFAULT_FEATURE_SET = "F3"
+DEFAULT_FEATURE_SET = "F2"
 DEFAULT_K = 1.0
 DEFAULT_ALPHA = 1e-5
 VARIANCE_FLOOR = 1e-12
